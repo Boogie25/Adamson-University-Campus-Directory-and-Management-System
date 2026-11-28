@@ -1,12 +1,24 @@
-# Adamson University - OZ Building Campus Directory and Management System
-A modular C++ console application developed for Programming Logic and Design. This project features a custom-built utility library and persistent data storage to manage campus departmental information.
+# Adamson University - Campus Evacuation and Directory System
 
-Key Technical Features
-Custom Utility Library (oz_lib): A modular library created to handle core data processing and string manipulation, ensuring clean and reusable code.
+An interactive Python desktop application for multi-floor campus emergency evacuation routing and room lookup across Adamson University buildings, powered by a custom `MinHeap` and A* pathfinding.
 
+## Buildings and Floors
+- **OZ Building (Main + Annex):** Main Building Floors 1F to 4F connected by stairwells, merged with OZ Laboratories Annex (1F and 2F).
+- **ST Building (Ground + 3rd Floor):** Ground Floor (1F) and 3rd Floor (3F) connected by stairwells.
 
-File Persistence: Uses C++ File I/O streams to store and retrieve directory data, allowing for consistent data management across system restarts.
+## Key Features
+- **Custom Data Structures (`data_structures.py`):** Array-backed `MinHeap` (without `heapq`) and `CampusGraph` with bidirectional weighted edges and hazard blocking.
+- **A* Evacuation Solver (`algorithms.py`):** Admissible Euclidean heuristic search (`astar_search`, `find_nearest_exit`) comparing all reachable exits and recording step-by-step frontier expansions.
+- **Interactive Floor Plan UI (`main.py`):** Built with CustomTkinter, featuring 90-degree orthogonal corridor routing, left-click room selection, right-click hazard blocking/rerouting, step-by-step search animation, and Light/Dark themes.
+- **Campus Topologies (`oz_data.py`):** Floor plan shells, corridor bands, rooms, exits, fire bells, and fire extinguishers.
 
-Modular Architecture: Separates system logic (main.cpp) from utility functions (oz_lib.cpp), demonstrating an understanding of modular software design.
+## Running the App
+```powershell
+pip install -r requirements.txt
+python main.py
+```
 
-Procedural Logic: Developed using advanced control structures and function-based programming in CLion with a CMake build system.
+## Running Tests
+```powershell
+pytest -v test_evacuation.py
+```
